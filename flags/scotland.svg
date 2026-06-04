@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 53" width="80" height="53">
+  <defs>
+    <linearGradient id="shadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.3"/>
+    </linearGradient>
+  </defs>
+  <!-- Blue background -->
+  <rect width="80" height="53" rx="4" ry="4" fill="#005eb8"/>
+  <!-- White saltire (X cross) -->
+  <polygon points="0,0 12,0 80,41 80,53 68,53 0,12" fill="#ffffff"/>
+  <polygon points="80,0 68,0 0,41 0,53 12,53 80,12" fill="#ffffff"/>
+  <!-- Subtle shadow overlay for depth -->
+  <rect width="80" height="53" rx="4" ry="4" fill="url(#shadow)" style="mix-blend-mode: multiply;"/>
+</svg>

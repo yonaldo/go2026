@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<title>2026 FIFA 世界杯赛程</title>
+<style>
+  .team-flag {
+    font-family: 'Noto Color Emoji', 'Segoe UI Emoji', 'Apple Color Emoji', 'Segoe UI Symbol', sans-serif;
+    font-size: 1.1em;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #0a1628;
+    color: #e0e6f0;
+    overflow-x: hidden;
+  }
+
+  /* ========== ANIMATED BACKGROUND ========== */
+  .bg-field {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 0%, #0f2d1a 0%, #0a1628 70%);
+    overflow: hidden;
+  }
+  .bg-field::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 48px,
+      rgba(255,255,255,0.015) 48px,
+      rgba(255,255,255,0.015) 50px
+    );
+  }
+  .bg-field::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 600px; height: 600px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.04);
+    animation: pitchSpin 60s linear infinite;
+  }
+  @keyframes pitchSpin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to   { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  /* ========== FLOATING FOOTBALLS ========== */
+  .floating-balls { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .ball {
+    position: absolute;
+    width: 36px; height: 36px;
+    background: radial-gradient(circle at 35% 35%, #fff 0%, #ddd 40%, #bbb 100%);
+    border-radius: 50%;
+    opacity: 0.12;
+    animation: ballFloat linear infinite;
+  }
+  .ball::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 2px; background: rgba(0,0,0,0.15);
+    transform: translateY(-50%);
+  }
+  .ball::after {
+    content: '';
+    position: absolute;
+    left: 50%; top: 0; bottom: 0;
+    width: 2px; background: rgba(0,0,0,0.15);
+    transform: translateX(-50%);
+  }
+  @keyframes ballFloat {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.12; }
+    90%  { opacity: 0.12; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ========== MAIN LAYOUT ========== */
+  .page-wrap { position: relative; z-index: 1; }
+
+  /* ========== HERO SECTION ========== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(0,180,80,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 80%, rgba(0,100,200,0.1) 0%, transparent 60%);
+    z-index: 0;
+  }
+  .hero > * { position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(0,180,80,0.15);
+    border: 1px solid rgba(0,180,80,0.3);
+    color: #4cff91;
+    padding: 0.4rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeInDown 1s ease-out;
+  }
+  .hero-badge span { font-size: 1.1rem; }
+
+  .hero-title {
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff 0%, #4cff91 50%, #00b44c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeInUp 1s ease-out 0.2s both, titleGlow 3s ease-in-out infinite alternate;
+  }
+  @keyframes titleGlow {
+    0%   { filter: drop-shadow(0 0 20px rgba(76,255,145,0.3)); }
+    100% { filter: drop-shadow(0 0 40px rgba(76,255,145,0.6)); }
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 3vw, 1.6rem);
+    color: rgba(255,255,255,0.6);
+    margin-top: 1rem;
+    font-weight: 300;
+    animation: fadeInUp 1s ease-out 0.4s both;
+  }
+
+  .hero-date {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: #4cff91;
+    font-weight: 700;
+    margin-top: 0.8rem;
+    animation: fadeInUp 1s ease-out 0.5s both;
+  }
+
+  .hero-hosts {
+    display: flex; gap: 2rem;
+    margin-top: 2.5rem;
+    animation: fadeInUp 1s ease-out 0.6s both;
+  }
+  .host-item {
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  }
+  .host-flag {
+    font-size: 2.5rem;
+    animation: flagWave 2s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+  }
+  @keyframes flagWave {
+    0%   { transform: rotate(-3deg); }
+    100% { transform: rotate(3deg); }
+  }
+  .host-name { font-size: 0.85rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: fadeInUp 1s ease-out 1s both;
+  }
+  .scroll-arrow {
+    width: 24px; height: 24px;
+    border-right: 2px solid rgba(255,255,255,0.3);
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+    transform: rotate(45deg);
+    animation: scrollBounce 2s ease-in-out infinite;
+  }
+  @keyframes scrollBounce {
+    0%, 100% { transform: rotate(45deg) translate(0,0); opacity: 0.3; }
+    50%       { transform: rotate(45deg) translate(5px,5px); opacity: 1; }
+  }
+
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInUp   { from { opacity: 0; transform: translateY(30px); }  to { opacity: 1; transform: translateY(0); } }
+
+  /* ========== NAV ========== */
+  .main-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    animation: navSlideDown 0.5s ease-out;
+  }
+  @keyframes navSlideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+  .nav-link {
+    padding: 1rem 1.2rem;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute; bottom: 0; left: 50%; width: 0; height: 2px;
+    background: #4cff91;
+    transition: all 0.3s;
+    transform: translateX(-50%);
+  }
+  .nav-link:hover, .nav-link.active { color: #4cff91; }
+  .nav-link:hover::after, .nav-link.active::after { width: 80%; }
+
+  /* ========== SECTION COMMON ========== */
+  .section {
+    position: relative;
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #4cff91;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+  }
+  .section-desc {
+    color: rgba(255,255,255,0.4);
+    margin-top: 0.8rem;
+    font-size: 1rem;
+  }
+
+  /* ========== INFO CARDS ========== */
+  .info-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .info-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+  }
+  .info-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #4cff91, #00b44c);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+  .info-card:hover::before { transform: scaleX(1); }
+  .info-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(76,255,145,0.2);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .info-card-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .info-card-num {
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #4cff91, #00b44c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .info-card-label { color: rgba(255,255,255,0.5); font-size: 0.85rem; margin-top: 0.3rem; }
+
+  /* ========== MATCH CARD ========== */
+  .match-day {
+    margin-bottom: 2.5rem;
+    animation: fadeIn 0.6s ease-out both;
+  }
+  .match-day:nth-child(odd) { animation-delay: 0.1s; }
+  .match-day:nth-child(even) { animation-delay: 0.2s; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .match-date {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #4cff91;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(76,255,145,0.15);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .match-date::before {
+    content: '';
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: #4cff91;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(76,255,145,0.4); }
+    50%       { box-shadow: 0 0 0 8px rgba(76,255,145,0); }
+  }
+
+  .matches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1rem;
+  }
+
+  .match-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .match-card:hover {
+    background: rgba(76,255,145,0.05);
+    border-color: rgba(76,255,145,0.2);
+    transform: scale(1.02);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+  .team {
+    display: flex; align-items: center; gap: 0.7rem;
+    flex: 1;
+    min-width: 0;
+  }
+  .team:last-child { flex-direction: row-reverse; text-align: right; }
+  .team-flag { font-size: 1.8rem; flex-shrink: 0; }
+  .team-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .match-vs {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.25);
+    flex-shrink: 0;
+  }
+  .match-time {
+    font-size: 0.82rem;
+    color: #ffd700;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .match-venue {
+    font-size: 0.7rem;
+    color: rgba(76,255,145,0.6);
+    margin-top: 0.2rem;
+  }
+
+  /* ========== KNOCKOUT BRACKET ========== */
+  .knockout-stage {
+    margin-bottom: 4rem;
+  }
+  .bracket {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .bracket-round {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .bracket-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed rgba(255,255,255,0.08);
+  }
+
+  /* ========== GROUP TABS ========== */
+  .group-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+  .group-tab {
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.03);
+    color: rgba(255,255,255,0.5);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .group-tab:hover { border-color: rgba(76,255,145,0.3); color: #4cff91; }
+  .group-tab.active {
+    background: linear-gradient(135deg, rgba(76,255,145,0.15), rgba(0,180,76,0.15));
+    border-color: #4cff91;
+    color: #4cff91;
+  }
+  .group-panel { display: none; }
+  .group-panel.active { display: block; animation: fadeIn 0.4s ease-out; }
+
+  /* ========== TIMELINE ========== */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin: 2rem 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 7px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, #4cff91, transparent);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+    padding-left: 1.5rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -21px; top: 6px;
+    width: 12px; height: 12px;
+    background: #0a1628;
+    border: 2px solid #4cff91;
+    border-radius: 50%;
+    z-index: 1;
+  }
+  .timeline-date {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #4cff91;
+    letter-spacing: 1px;
+  }
+  .timeline-event {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 0.3rem;
+  }
+  .timeline-desc {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+  }
+
+  /* ========== STADIUM LIST ========== */
+  .stadiums-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .stadium-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+  .stadium-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(76,255,145,0.2);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .stadium-img {
+    height: 160px;
+    background: linear-gradient(135deg, rgba(0,180,80,0.2), rgba(0,100,200,0.2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+  }
+  .stadium-info { padding: 1.2rem; }
+  .stadium-name { font-weight: 700; font-size: 1.1rem; color: #fff; }
+  .stadium-city { color: rgba(255,255,255,0.4); font-size: 0.85rem; margin-top: 0.3rem; }
+  .stadium-cap { color: rgba(76,255,145,0.7); font-size: 0.8rem; margin-top: 0.5rem; }
+
+  /* ========== FOOTER ========== */
+  .site-footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.25);
+    font-size: 0.85rem;
+  }
+  .footer-logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #4cff91, #00b44c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 768px) {
+    .hero-hosts { gap: 1rem; }
+    .main-nav { gap: 0; padding: 0 0.5rem; }
+    .nav-link { padding: 0.8rem 0.6rem; font-size: 0.7rem; }
+    .matches-grid { grid-template-columns: 1fr; }
+    .match-card { padding: 1rem; }
+  }
+
+  /* ========== SCROLL REVEAL ========== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .match-day-label {
+    font-size: 0.75rem;
+    color: #ffd700;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    padding: 0.2rem 0.6rem;
+    background: rgba(255,215,0,0.1);
+    border-radius: 4px;
+    display: inline-block;
+  }
+  /* ========== CHAMPION ODDS ========== */
+  .odds-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+    padding: 20px 40px 40px;
+  }
+  .odds-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 16px 12px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .odds-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ffd700, #ff8c00);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .odds-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,215,0,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(255,215,0,0.1);
+  }
+  .odds-card:hover::before { opacity: 1; }
+  .odds-rank {
+    font-size: 0.75em;
+    color: #ffd700;
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-family: 'Rajdhani', 'Arial Narrow', sans-serif;
+  }
+  .odds-flag {
+    height: 40px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .odds-flag img {
+    max-height: 40px;
+    max-width: 64px;
+    object-fit: contain;
+    border-radius: 4px;
+  }
+  .odds-name {
+    font-size: 0.9em;
+    color: #c8d8f0;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .odds-value {
+    font-size: 1.4em;
+    font-weight: 800;
+    color: #fff;
+    font-family: 'Rajdhani', 'Arial Narrow', sans-serif;
+  }
+  .odds-hot { color: #ff4d4d; }
+  .odds-mid { color: #ffd700; }
+  .odds-long { color: #8fa0b8; }
+  .odds-card.rank-top {
+    background: linear-gradient(135deg, rgba(255,215,0,0.08), rgba(255,140,0,0.04));
+    border-color: rgba(255,215,0,0.25);
+  }
+  .odds-card.rank-top::before { opacity: 1; }
+  @media (max-width: 768px) {
+    .odds-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; padding: 16px 16px 32px; }
+    .odds-flag { height: 36px; }
+    .odds-flag img { max-height: 36px; max-width: 58px; }
+    .odds-value { font-size: 1.2em; }
+  }
+
+
+  .odds-eng-label { font-size: 0.55em; color: #ffd700; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+
+<!-- Floating footballs background -->
+<div class="bg-field"></div>
+<div class="floating-balls" id="floatingBalls"></div>
+
+<div class="page-wrap">
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="hero">
+    <div class="hero-badge"><span>⚽</span> FIFA WORLD CUP</div>
+    <h1 class="hero-title">2026</h1>
+    <p class="hero-sub">FIFA World Cup 赛程一览</p>
+    <p class="hero-date">2026.06.11 — 2026.07.19</p>
+    <div class="hero-hosts">
+      <div class="host-item">
+        <div class="host-flag" style="animation-delay: 0s">🇺🇸</div>
+        <div class="host-name">美国</div>
+      </div>
+      <div class="host-item">
+        <div class="host-flag" style="animation-delay: 0.3s">🇨🇦</div>
+        <div class="host-name">加拿大</div>
+      </div>
+      <div class="host-item">
+        <div class="host-flag" style="animation-delay: 0.6s">🇲🇽</div>
+        <div class="host-name">墨西哥</div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>向下滚动查看赛程</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ==================== NAV ==================== -->
+  <nav class="main-nav" id="mainNav">
+    <a class="nav-link active" href="#overview">概览</a>
+    <a class="nav-link" href="#timeline">赛程时间轴</a>
+    <a class="nav-link" href="#groups">小组赛</a>
+    <a class="nav-link" href="#knockout">淘汰赛</a>
+    <a class="nav-link" href="#odds">冠军赔率</a>
+    <a class="nav-link" href="#stadiums">比赛场馆</a>
+  </nav>
+
+  <!-- ==================== OVERVIEW ==================== -->
+  <section class="section" id="overview">
+    <div class="section-header reveal">
+      <div class="section-tag">Overview</div>
+      <h2 class="section-title">赛事概览</h2>
+      <p class="section-desc">第23届 FIFA 世界杯 · 首次由三国联合举办 · 首次扩军至48支球队</p>
+    </div>
+    <div class="info-cards reveal">
+      <div class="info-card">
+        <div class="info-card-icon">⚽</div>
+        <div class="info-card-num">48</div>
+        <div class="info-card-label">参赛球队</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🏟️</div>
+        <div class="info-card-num">16</div>
+        <div class="info-card-label">比赛场馆</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">📅</div>
+        <div class="info-card-num">39</div>
+        <div class="info-card-label">比赛天数</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🎯</div>
+        <div class="info-card-num">104</div>
+        <div class="info-card-label">总比赛场次</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TIMELINE ==================== -->
+    <!-- ==================== TIMELINE ==================== -->
+  <section class="section" id="timeline">
+    <div class="section-header reveal">
+      <div class="section-tag">Timeline</div>
+      <h2 class="section-title">关键日程</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-date">6月12日</div>
+        <div class="timeline-event">开幕式 &amp; A组 墨西哥 vs 南非（揭幕战）</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">6月12-18日</div>
+        <div class="timeline-event">第1轮小组赛（24场）</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">6月19-25日</div>
+        <div class="timeline-event">第2轮小组赛（24场）</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">6月25-28日</div>
+        <div class="timeline-event">第3轮小组赛（24场·同点开球）</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">7月2-3日</div>
+        <div class="timeline-event">1/8决赛</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">7月5-6日</div>
+        <div class="timeline-event">1/4决赛</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">7月9-10日</div>
+        <div class="timeline-event">半决赛</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">7月13日</div>
+        <div class="timeline-event">三四名决赛</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">7月19日</div>
+        <div class="timeline-event">🏆 决赛</div>
+      </div>
+    </div>
+  </section>
+
+<section class="section" id="groups">
+
+  <!-- ==================== GROUPS ==================== -->
+
+    
+    <div class="group-tabs">
+      <button class="group-tab active" data-group="A">A</button><button class="group-tab" data-group="B">B</button><button class="group-tab" data-group="C">C</button><button class="group-tab" data-group="D">D</button><button class="group-tab" data-group="E">E</button><button class="group-tab" data-group="F">F</button><button class="group-tab" data-group="G">G</button><button class="group-tab" data-group="H">H</button><button class="group-tab" data-group="I">I</button><button class="group-tab" data-group="J">J</button><button class="group-tab" data-group="K">K</button><button class="group-tab" data-group="L">L</button>
+    </div>
+
+<!-- Group A -->
+    <div class="group-panel active" id="panel-A">
+      <div class="match-day">
+          <div class="match-day-label">6月12日 R1</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">03:00</div>
+            <div class="team"><span class="team-flag">🇲🇽</span><span class="team-name">墨西哥</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇿🇦</span><span class="team-name">南非</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">10:00</div>
+            <div class="team"><span class="team-flag">🇰🇷</span><span class="team-name">韩国</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇨🇿</span><span class="team-name">捷克</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月19日 R2</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">06:00</div>
+            <div class="team"><span class="team-flag">🇨🇿</span><span class="team-name">捷克</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇿🇦</span><span class="team-name">南非</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">09:00</div>
+            <div class="team"><span class="team-flag">🇲🇽</span><span class="team-name">墨西哥</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇰🇷</span><span class="team-name">韩国</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月25日 R3</div>
+
+        <div class="match-date">6月25日 09:00（第3轮·同点开球）</div>
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇨🇿</span><span class="team-name">捷克</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇲🇽</span><span class="team-name">墨西哥</span></div>
+          </div>
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇿🇦</span><span class="team-name">南非</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇰🇷</span><span class="team-name">韩国</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group B -->
+    <div class="group-panel" id="panel-B">
+      <div class="match-day">
+          <div class="match-day-label">6月12日 R1</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">03:00</div>
+            <div class="team"><span class="team-flag">🇨🇦</span><span class="team-name">加拿大</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇧🇴</span><span class="team-name">波黑</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">06:00</div>
+            <div class="team"><span class="team-flag">🇶🇦</span><span class="team-name">卡塔尔</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇨🇭</span><span class="team-name">瑞士</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月19日 R2</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">03:00</div>
+            <div class="team"><span class="team-flag">🇨🇭</span><span class="team-name">瑞士</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇧🇴</span><span class="team-name">波黑</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">06:00</div>
+            <div class="team"><span class="team-flag">🇨🇦</span><span class="team-name">加拿大</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇶🇦</span><span class="team-name">卡塔尔</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月25日 R3</div>
+
+        <div class="match-date">6月25日 05:00（第3轮·同点开球）</div>
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇨🇭</span><span class="team-name">瑞士</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇨🇦</span><span class="team-name">加拿大</span></div>
+          </div>
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇧🇴</span><span class="team-name">波黑</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇶🇦</span><span class="team-name">卡塔尔</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group C -->
+    <div class="group-panel" id="panel-C">
+      <div class="match-day">
+          <div class="match-day-label">6月12日 R1</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">06:00</div>
+            <div class="team"><span class="team-flag">🇧🇷</span><span class="team-name">巴西</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇲🇦</span><span class="team-name">摩洛哥</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">09:00</div>
+            <div class="team"><span class="team-flag">🇭🇹</span><span class="team-name">海地</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span><span class="team-name">苏格兰</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月19日 R2</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">06:00</div>
+            <div class="team"><span class="team-flag">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span><span class="team-name">苏格兰</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇲🇦</span><span class="team-name">摩洛哥</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">09:00</div>
+            <div class="team"><span class="team-flag">🇧🇷</span><span class="team-name">巴西</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇭🇹</span><span class="team-name">海地</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月25日 R3</div>
+
+        <div class="match-date">6月25日 06:00（第3轮·同点开球）</div>
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span><span class="team-name">苏格兰</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇧🇷</span><span class="team-name">巴西</span></div>
+          </div>
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇲🇦</span><span class="team-name">摩洛哥</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇭🇹</span><span class="team-name">海地</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group D -->
+    <div class="group-panel" id="panel-D">
+      <div class="match-day">
+          <div class="match-day-label">6月12日 R1</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">09:00</div>
+            <div class="team"><span class="team-flag">🇺🇸</span><span class="team-name">美国</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇵🇾</span><span class="team-name">巴拉圭</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">次日00:00</div>
+            <div class="team"><span class="team-flag">🇦🇺</span><span class="team-name">澳大利亚</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇹🇷</span><span class="team-name">土耳其</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月19日 R2</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">09:00</div>
+            <div class="team"><span class="team-flag">🇹🇷</span><span class="team-name">土耳其</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇵🇾</span><span class="team-name">巴拉圭</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">12:00</div>
+            <div class="team"><span class="team-flag">🇺🇸</span><span class="team-name">美国</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇦🇺</span><span class="team-name">澳大利亚</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月25日 R3</div>
+
+        <div class="match-date">6月26日 10:00（第3轮·同点开球）</div>
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇹🇷</span><span class="team-name">土耳其</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇺🇸</span><span class="team-name">美国</span></div>
+          </div>
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇵🇾</span><span class="team-name">巴拉圭</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇦🇺</span><span class="team-name">澳大利亚</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group E -->
+    <div class="group-panel" id="panel-E">
+      <div class="match-day">
+          <div class="match-day-label">6月12日 R1</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">03:00</div>
+            <div class="team"><span class="team-flag">🇨🇮</span><span class="team-name">科特迪瓦</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇪🇨</span><span class="team-name">厄瓜多尔</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">06:00</div>
+            <div class="team"><span class="team-flag">🇩🇪</span><span class="team-name">德国</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇨🇼</span><span class="team-name">库拉索</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月19日 R2</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">03:00</div>
+            <div class="team"><span class="team-flag">🇨🇼</span><span class="team-name">库拉索</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇨🇮</span><span class="team-name">科特迪瓦</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">08:00</div>
+            <div class="team"><span class="team-flag">🇩🇪</span><span class="team-name">德国</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇪🇨</span><span class="team-name">厄瓜多尔</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月25日 R3</div>
+
+        <div class="match-date">6月26日 07:00（第3轮·同点开球）</div>
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇨🇼</span><span class="team-name">库拉索</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇪🇨</span><span class="team-name">厄瓜多尔</span></div>
+          </div>
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇨🇮</span><span class="team-name">科特迪瓦</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇩🇪</span><span class="team-name">德国</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group F -->
+    <div class="group-panel" id="panel-F">
+      <div class="match-day">
+          <div class="match-day-label">6月12日 R1</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">06:00</div>
+            <div class="team"><span class="team-flag">🇳🇱</span><span class="team-name">荷兰</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇯🇵</span><span class="team-name">日本</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">09:00</div>
+            <div class="team"><span class="team-flag">🇸🇪</span><span class="team-name">瑞典</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇹🇳</span><span class="team-name">突尼斯</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月19日 R2</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">03:00</div>
+            <div class="team"><span class="team-flag">🇹🇳</span><span class="team-name">突尼斯</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇯🇵</span><span class="team-name">日本</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">09:00</div>
+            <div class="team"><span class="team-flag">🇳🇱</span><span class="team-name">荷兰</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇸🇪</span><span class="team-name">瑞典</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月25日 R3</div>
+
+        <div class="match-date">6月26日 07:00（第3轮·同点开球）</div>
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇹🇳</span><span class="team-name">突尼斯</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇳🇱</span><span class="team-name">荷兰</span></div>
+          </div>
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇸🇪</span><span class="team-name">瑞典</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇯🇵</span><span class="team-name">日本</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group G -->
+    <div class="group-panel" id="panel-G">
+      <div class="match-day">
+          <div class="match-day-label">6月12日 R1</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">03:00</div>
+            <div class="team"><span class="team-flag">🇧🇪</span><span class="team-name">比利时</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇪🇬</span><span class="team-name">埃及</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">09:00</div>
+            <div class="team"><span class="team-flag">🇮🇷</span><span class="team-name">伊朗</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇳🇿</span><span class="team-name">新西兰</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月19日 R2</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">03:00</div>
+            <div class="team"><span class="team-flag">🇧🇪</span><span class="team-name">比利时</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇮🇷</span><span class="team-name">伊朗</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">09:00</div>
+            <div class="team"><span class="team-flag">🇳🇿</span><span class="team-name">新西兰</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇪🇬</span><span class="team-name">埃及</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月25日 R3</div>
+
+        <div class="match-date">6月27日 08:00（第3轮·同点开球）</div>
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇳🇿</span><span class="team-name">新西兰</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇧🇪</span><span class="team-name">比利时</span></div>
+          </div>
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇪🇬</span><span class="team-name">埃及</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇮🇷</span><span class="team-name">伊朗</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group H -->
+    <div class="group-panel" id="panel-H">
+      <div class="match-day">
+          <div class="match-day-label">6月12日 R1</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">00:00</div>
+            <div class="team"><span class="team-flag">🇪🇸</span><span class="team-name">西班牙</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇨🇻</span><span class="team-name">佛得角</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">06:00</div>
+            <div class="team"><span class="team-flag">🇸🇦</span><span class="team-name">沙特</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇺🇾</span><span class="team-name">乌拉圭</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月19日 R2</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">06:00</div>
+            <div class="team"><span class="team-flag">🇺🇾</span><span class="team-name">乌拉圭</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇨🇻</span><span class="team-name">佛得角</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">09:00</div>
+            <div class="team"><span class="team-flag">🇪🇸</span><span class="team-name">西班牙</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇸🇦</span><span class="team-name">沙特</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月25日 R3</div>
+
+        <div class="match-date">6月27日 08:00（第3轮·同点开球）</div>
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇺🇾</span><span class="team-name">乌拉圭</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇪🇸</span><span class="team-name">西班牙</span></div>
+          </div>
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇨🇻</span><span class="team-name">佛得角</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇸🇦</span><span class="team-name">沙特</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group I -->
+    <div class="group-panel" id="panel-I">
+      <div class="match-day">
+          <div class="match-day-label">6月12日 R1</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">03:00</div>
+            <div class="team"><span class="team-flag">🇫🇷</span><span class="team-name">法国</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇸🇳</span><span class="team-name">塞内加尔</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">09:00</div>
+            <div class="team"><span class="team-flag">🇮🇶</span><span class="team-name">伊拉克</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇳🇴</span><span class="team-name">挪威</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月19日 R2</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">05:00</div>
+            <div class="team"><span class="team-flag">🇫🇷</span><span class="team-name">法国</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇮🇶</span><span class="team-name">伊拉克</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">08:00</div>
+            <div class="team"><span class="team-flag">🇳🇴</span><span class="team-name">挪威</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇸🇳</span><span class="team-name">塞内加尔</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月25日 R3</div>
+
+        <div class="match-date">6月27日 03:00（第3轮·同点开球）</div>
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇳🇴</span><span class="team-name">挪威</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇫🇷</span><span class="team-name">法国</span></div>
+          </div>
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇸🇳</span><span class="team-name">塞内加尔</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇮🇶</span><span class="team-name">伊拉克</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group J -->
+    <div class="group-panel" id="panel-J">
+      <div class="match-day">
+          <div class="match-day-label">6月12日 R1</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">09:00</div>
+            <div class="team"><span class="team-flag">🇦🇷</span><span class="team-name">阿根廷</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇩🇿</span><span class="team-name">阿尔及利亚</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">次日00:00</div>
+            <div class="team"><span class="team-flag">🇦🇹</span><span class="team-name">奥地利</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇯🇴</span><span class="team-name">约旦</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月19日 R2</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">01:00</div>
+            <div class="team"><span class="team-flag">🇦🇷</span><span class="team-name">阿根廷</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇦🇹</span><span class="team-name">奥地利</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">04:00</div>
+            <div class="team"><span class="team-flag">🇩🇿</span><span class="team-name">阿尔及利亚</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇯🇴</span><span class="team-name">约旦</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月25日 R3</div>
+
+        <div class="match-date">6月27日 23:00（第3轮·同点开球）</div>
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇩🇿</span><span class="team-name">阿尔及利亚</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇦🇹</span><span class="team-name">奥地利</span></div>
+          </div>
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇯🇴</span><span class="team-name">约旦</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇦🇷</span><span class="team-name">阿根廷</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group K -->
+    <div class="group-panel" id="panel-K">
+      <div class="match-day">
+          <div class="match-day-label">6月12日 R1</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">01:00</div>
+            <div class="team"><span class="team-flag">🇵🇹</span><span class="team-name">葡萄牙</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇺🇿</span><span class="team-name">乌兹别克斯坦</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">04:00</div>
+            <div class="team"><span class="team-flag">🇨🇩</span><span class="team-name">刚果(金)</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇨🇴</span><span class="team-name">哥伦比亚</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月19日 R2</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">03:00</div>
+            <div class="team"><span class="team-flag">🇵🇹</span><span class="team-name">葡萄牙</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇨🇩</span><span class="team-name">刚果(金)</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">06:00</div>
+            <div class="team"><span class="team-flag">🇨🇴</span><span class="team-name">哥伦比亚</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇺🇿</span><span class="team-name">乌兹别克斯坦</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月25日 R3</div>
+
+        <div class="match-date">6月28日 07:30（第3轮·同点开球）</div>
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇨🇴</span><span class="team-name">哥伦比亚</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇵🇹</span><span class="team-name">葡萄牙</span></div>
+          </div>
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇺🇿</span><span class="team-name">乌兹别克斯坦</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇨🇩</span><span class="team-name">刚果(金)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group L -->
+    <div class="group-panel" id="panel-L">
+      <div class="match-day">
+          <div class="match-day-label">6月12日 R1</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">04:00</div>
+            <div class="team"><span class="team-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><span class="team-name">英格兰</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇭🇷</span><span class="team-name">克罗地亚</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">07:00</div>
+            <div class="team"><span class="team-flag">🇬🇭</span><span class="team-name">加纳</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇵🇦</span><span class="team-name">巴拿马</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月19日 R2</div>
+
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="match-time">01:00</div>
+            <div class="team"><span class="team-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><span class="team-name">英格兰</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇬🇭</span><span class="team-name">加纳</span></div>
+          </div>
+          <div class="match-card">
+            <div class="match-time">04:00</div>
+            <div class="team"><span class="team-flag">🇵🇦</span><span class="team-name">巴拿马</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇭🇷</span><span class="team-name">克罗地亚</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-day">
+          <div class="match-day-label">6月25日 R3</div>
+
+        <div class="match-date">6月27日 23:00（第3轮·同点开球）</div>
+        <div class="matches-grid">
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇵🇦</span><span class="team-name">巴拿马</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span><span class="team-name">英格兰</span></div>
+          </div>
+          <div class="match-card">
+            <div class="team"><span class="team-flag">🇭🇷</span><span class="team-name">克罗地亚</span></div>
+            <div class="match-vs">VS</div>
+            <div class="team"><span class="team-flag">🇬🇭</span><span class="team-name">加纳</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="section" id="knockout">
+    <div class="section-header reveal">
+      <div class="section-tag">Knockout Stage</div>
+      <h2 class="section-title">淘汰赛阶段</h2>
+      <p class="section-desc">单场淘汰制，败者出局 · 32强 → 16强 → 8强 → 半决赛 → 决赛</p>
+    </div>
+
+    <div class="knockout-stage reveal">
+      <div class="bracket-label">📅 6月28日 — 7月3日 · 32强赛（Round of 32）</div>
+      <div class="matches-grid">
+        <div class="match-card">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">A组第1</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">📊</span><span class="team-name">最佳第3名①</span></div>
+        </div>
+        <div class="match-card">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">B组第1</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">📊</span><span class="team-name">最佳第3名②</span></div>
+        </div>
+        <div class="match-card">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">C组第1</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">📊</span><span class="team-name">最佳第3名③</span></div>
+        </div>
+        <div class="match-card">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">D组第1</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">📊</span><span class="team-name">最佳第3名④</span></div>
+        </div>
+        <div class="match-card">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">E组第1</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">📊</span><span class="team-name">最佳第3名⑤</span></div>
+        </div>
+        <div class="match-card">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">F组第1</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">📊</span><span class="team-name">最佳第3名⑥</span></div>
+        </div>
+        <div class="match-card">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">G组第1</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">📊</span><span class="team-name">最佳第3名⑦</span></div>
+        </div>
+        <div class="match-card">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">H组第1</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">📊</span><span class="team-name">最佳第3名⑧</span></div>
+        </div>
+        <div class="match-card">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">I组第1</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">📊</span><span class="team-name">最佳第3名⑨</span></div>
+        </div>
+        <div class="match-card">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">J组第1</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">📊</span><span class="team-name">最佳第3名⑩</span></div>
+        </div>
+        <div class="match-card">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">K组第1</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">📊</span><span class="team-name">最佳第3名⑪</span></div>
+        </div>
+        <div class="match-card">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">L组第1</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">📊</span><span class="team-name">最佳第3名⑫</span></div>
+        </div>
+        <div class="match-card">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">A组第2</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">C组第2</span></div>
+        </div>
+        <div class="match-card">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">B组第2</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">D组第2</span></div>
+        </div>
+        <div class="match-card">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">E组第2</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">F组第2</span></div>
+        </div>
+        <div class="match-card">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">G组第2</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">H组第2</span></div>
+        </div>
+        <div class="match-card">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">I组第2</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">J组第2</span></div>
+        </div>
+        <div class="match-card">
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">K组第2</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">🏆</span><span class="team-name">L组第2</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="knockout-stage reveal">
+      <div class="bracket-label">📅 7月4日 — 7月7日 · 16强赛（Round of 16）</div>
+      <div class="matches-grid">
+        <div class="match-card" style="opacity:0.5;">
+          <div class="team"><span class="team-flag">❓</span><span class="team-name">32强胜者 1</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">❓</span><span class="team-name">32强胜者 2</span></div>
+        </div>
+        <div class="match-card" style="opacity:0.5;">
+          <div class="team"><span class="team-flag">❓</span><span class="team-name">32强胜者 3</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">❓</span><span class="team-name">32强胜者 4</span></div>
+        </div>
+        <div class="match-card" style="opacity:0.5;">
+          <div class="team"><span class="team-flag">❓</span><span class="team-name">32强胜者 5</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">❓</span><span class="team-name">32强胜者 6</span></div>
+        </div>
+        <div class="match-card" style="opacity:0.5;">
+          <div class="team"><span class="team-flag">❓</span><span class="team-name">32强胜者 7</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">❓</span><span class="team-name">32强胜者 8</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="knockout-stage reveal">
+      <div class="bracket-label">📅 7月9日 — 7月10日 · 四分之一决赛</div>
+      <div class="matches-grid">
+        <div class="match-card" style="opacity:0.4;">
+          <div class="team"><span class="team-flag">❓</span><span class="team-name">16强胜者 1</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">❓</span><span class="team-name">16强胜者 2</span></div>
+        </div>
+        <div class="match-card" style="opacity:0.4;">
+          <div class="team"><span class="team-flag">❓</span><span class="team-name">16强胜者 3</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">❓</span><span class="team-name">16强胜者 4</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="knockout-stage reveal">
+      <div class="bracket-label">📅 7月14日 — 7月15日 · 半决赛</div>
+      <div class="matches-grid">
+        <div class="match-card" style="opacity:0.3;">
+          <div class="team"><span class="team-flag">❓</span><span class="team-name">8强胜者 1</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">❓</span><span class="team-name">8强胜者 2</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="knockout-stage reveal">
+      <div class="bracket-label">📅 7月18日 · 三四名决赛</div>
+      <div class="matches-grid">
+        <div class="match-card" style="opacity:0.3;">
+          <div class="team"><span class="team-flag">❓</span><span class="team-name">半决赛败者 1</span></div>
+          <div class="match-vs">VS</div>
+          <div class="team"><span class="team-flag">❓</span><span class="team-name">半决赛败者 2</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="knockout-stage reveal">
+      <div class="bracket-label">📅 7月19日 · 🏆 决赛 · MetLife Stadium</div>
+      <div class="matches-grid">
+        <div class="match-card" style="border-color:rgba(76,255,145,0.4); background:rgba(76,255,145,0.05);">
+          <div class="team"><span class="team-flag">❓</span><span class="team-name">半决赛胜者 1</span></div>
+          <div class="match-vs">🏆</div>
+          <div class="team"><span class="team-flag">❓</span><span class="team-name">半决赛胜者 2</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- ==================== CHAMPION ODDS ==================== -->
+<section class="section" id="odds">
+    <div class="section-header reveal">
+      <div class="section-tag">Odds</div>
+      <h2 class="section-title">冠军赔率榜</h2>
+      <p class="section-desc">数据来源：中国体育彩票 · 2026世界杯冠军玩法 · 共48支球队</p>
+    </div>
+    <div class="odds-grid reveal">
+      <div class="odds-card rank-top">
+        <div class="odds-rank">#1</div>
+        <div class="odds-flag"><img src="flags/es.png" alt="西班牙" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">西班牙</div>
+        <div class="odds-value odds-hot">4.65</div>
+      </div>
+      <div class="odds-card rank-top">
+        <div class="odds-rank">#2</div>
+        <div class="odds-flag"><img src="flags/fr.png" alt="法国" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">法国</div>
+        <div class="odds-value odds-hot">5.2</div>
+      </div>
+      <div class="odds-card rank-top">
+        <div class="odds-rank">#3</div>
+        <div class="odds-flag"><img src="flags/england.svg" alt="英格兰" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        <div class="odds-name">英格兰</div>
+        <div class="odds-value odds-mid">6.2</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#4</div>
+        <div class="odds-flag"><img src="flags/pt.png" alt="葡萄牙" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">葡萄牙</div>
+        <div class="odds-value odds-mid">6.5</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#5</div>
+        <div class="odds-flag"><img src="flags/br.png" alt="巴西" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">巴西</div>
+        <div class="odds-value odds-mid">7.5</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#6</div>
+        <div class="odds-flag"><img src="flags/ar.png" alt="阿根廷" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">阿根廷</div>
+        <div class="odds-value odds-mid">8.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#7</div>
+        <div class="odds-flag"><img src="flags/de.png" alt="德国" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">德国</div>
+        <div class="odds-value odds-mid">9.5</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#8</div>
+        <div class="odds-flag"><img src="flags/nl.png" alt="荷兰" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">荷兰</div>
+        <div class="odds-value odds-mid">10.5</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#9</div>
+        <div class="odds-flag"><img src="flags/be.png" alt="比利时" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">比利时</div>
+        <div class="odds-value odds-long">23.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#10</div>
+        <div class="odds-flag"><img src="flags/no.png" alt="挪威" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">挪威</div>
+        <div class="odds-value odds-long">30.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#11</div>
+        <div class="odds-flag"><img src="flags/jp.png" alt="日本" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">日本</div>
+        <div class="odds-value odds-long">35.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#12</div>
+        <div class="odds-flag"><img src="flags/ch.png" alt="瑞士" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">瑞士</div>
+        <div class="odds-value odds-long">40.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#13</div>
+        <div class="odds-flag"><img src="flags/co.png" alt="哥伦比亚" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">哥伦比亚</div>
+        <div class="odds-value odds-long">45.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#14</div>
+        <div class="odds-flag"><img src="flags/uy.png" alt="乌拉圭" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">乌拉圭</div>
+        <div class="odds-value odds-long">65.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#15</div>
+        <div class="odds-flag"><img src="flags/ma.png" alt="摩洛哥" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">摩洛哥</div>
+        <div class="odds-value odds-long">70.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#16</div>
+        <div class="odds-flag"><img src="flags/hr.png" alt="克罗地亚" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">克罗地亚</div>
+        <div class="odds-value odds-long">70.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#17</div>
+        <div class="odds-flag"><img src="flags/tr.png" alt="土耳其" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">土耳其</div>
+        <div class="odds-value odds-long">90.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#18</div>
+        <div class="odds-flag"><img src="flags/at.png" alt="奥地利" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">奥地利</div>
+        <div class="odds-value odds-long">90.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#19</div>
+        <div class="odds-flag"><img src="flags/mx.png" alt="墨西哥" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">墨西哥</div>
+        <div class="odds-value odds-long">90.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#20</div>
+        <div class="odds-flag"><img src="flags/us.png" alt="美国" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">美国</div>
+        <div class="odds-value odds-long">90.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#21</div>
+        <div class="odds-flag"><img src="flags/ec.png" alt="厄瓜多尔" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">厄瓜多尔</div>
+        <div class="odds-value odds-long">100.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#22</div>
+        <div class="odds-flag"><img src="flags/sn.png" alt="塞内加尔" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">塞内加尔</div>
+        <div class="odds-value odds-long">100.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#23</div>
+        <div class="odds-flag"><img src="flags/se.png" alt="瑞典" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">瑞典</div>
+        <div class="odds-value odds-long">150.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#24</div>
+        <div class="odds-flag"><img src="flags/ci.png" alt="科特迪瓦" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">科特迪瓦</div>
+        <div class="odds-value odds-long">200.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#25</div>
+        <div class="odds-flag"><img src="flags/kr.png" alt="韩国" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">韩国</div>
+        <div class="odds-value odds-long">200.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#26</div>
+        <div class="odds-flag"><img src="flags/cz.png" alt="捷克" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">捷克</div>
+        <div class="odds-value odds-long">250.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#27</div>
+        <div class="odds-flag"><img src="flags/py.png" alt="巴拉圭" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">巴拉圭</div>
+        <div class="odds-value odds-long">250.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#28</div>
+        <div class="odds-flag"><img src="flags/ca.png" alt="加拿大" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">加拿大</div>
+        <div class="odds-value odds-long">250.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#29</div>
+        <div class="odds-flag"><img src="flags/eg.png" alt="埃及" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">埃及</div>
+        <div class="odds-value odds-long">300.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#30</div>
+        <div class="odds-flag"><img src="flags/scotland.svg" alt="苏格兰" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        <div class="odds-name">苏格兰</div>
+        <div class="odds-value odds-long">300.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#31</div>
+        <div class="odds-flag"><img src="flags/dz.png" alt="阿尔及利" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">阿尔及利</div>
+        <div class="odds-value odds-long">350.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#32</div>
+        <div class="odds-flag"><img src="flags/ir.png" alt="伊朗" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">伊朗</div>
+        <div class="odds-value odds-long">400.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#33</div>
+        <div class="odds-flag"><img src="flags/gh.png" alt="加纳" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">加纳</div>
+        <div class="odds-value odds-long">500.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#34</div>
+        <div class="odds-flag"><img src="flags/uz.png" alt="乌兹别克" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">乌兹别克</div>
+        <div class="odds-value odds-long">500.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#35</div>
+        <div class="odds-flag"><img src="flags/au.png" alt="澳大利亚" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">澳大利亚</div>
+        <div class="odds-value odds-long">600.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#36</div>
+        <div class="odds-flag"><img src="flags/tn.png" alt="突尼斯" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">突尼斯</div>
+        <div class="odds-value odds-long">600.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#37</div>
+        <div class="odds-flag"><img src="flags/ba.png" alt="波黑" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">波黑</div>
+        <div class="odds-value odds-long">600.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#38</div>
+        <div class="odds-flag"><img src="flags/za.png" alt="南非" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">南非</div>
+        <div class="odds-value odds-long">700.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#39</div>
+        <div class="odds-flag"><img src="flags/cd.png" alt="刚果金" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">刚果金</div>
+        <div class="odds-value odds-long">800.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#40</div>
+        <div class="odds-flag"><img src="flags/pa.png" alt="巴拿马" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">巴拿马</div>
+        <div class="odds-value odds-long">900.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#41</div>
+        <div class="odds-flag"><img src="flags/cv.png" alt="佛得角" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">佛得角</div>
+        <div class="odds-value odds-long">900.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#42</div>
+        <div class="odds-flag"><img src="flags/jo.png" alt="约旦" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">约旦</div>
+        <div class="odds-value odds-long">1000.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#43</div>
+        <div class="odds-flag"><img src="flags/nz.png" alt="新西兰" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">新西兰</div>
+        <div class="odds-value odds-long">1000.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#44</div>
+        <div class="odds-flag"><img src="flags/qa.png" alt="卡塔尔" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">卡塔尔</div>
+        <div class="odds-value odds-long">1000.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#45</div>
+        <div class="odds-flag"><img src="flags/iq.png" alt="伊拉克" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">伊拉克</div>
+        <div class="odds-value odds-long">1000.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#46</div>
+        <div class="odds-flag"><img src="flags/sa.png" alt="沙特" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">沙特</div>
+        <div class="odds-value odds-long">1000.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#47</div>
+        <div class="odds-flag"><img src="flags/ht.png" alt="海地" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">海地</div>
+        <div class="odds-value odds-long">1000.0</div>
+      </div>
+      <div class="odds-card ">
+        <div class="odds-rank">#48</div>
+        <div class="odds-flag"><img src="flags/cw.png" alt="库拉索" width="48" height="32" style="border-radius:3px;object-fit:contain;" onerror="this.style.display='none'"></div>
+        
+        <div class="odds-name">库拉索</div>
+        <div class="odds-value odds-long">1000.0</div>
+      </div>
+    </div>
+  </section>
+
+<section class="section" id="stadiums">
+    <div class="section-header reveal">
+      <div class="section-tag">Venues</div>
+      <h2 class="section-title">比赛场馆</h2>
+      <p class="section-desc">16座世界级体育场 · 横跨美国、加拿大、墨西哥</p>
+    </div>
+    <div class="stadiums-grid reveal">
+      <div class="stadium-card">
+        <div class="stadium-img">🏟️</div>
+        <div class="stadium-info">
+          <div class="stadium-name">MetLife Stadium</div>
+          <div class="stadium-city">📍 美国 · 新泽西</div>
+          <div class="stadium-cap">👥 82,500人 · 决赛场地</div>
+        </div>
+      </div>
+      <div class="stadium-card">
+        <div class="stadium-img">🏟️</div>
+        <div class="stadium-info">
+          <div class="stadium-name">AT&T Stadium</div>
+          <div class="stadium-city">📍 美国 · 达拉斯</div>
+          <div class="stadium-cap">👥 80,000人</div>
+        </div>
+      </div>
+      <div class="stadium-card">
+        <div class="stadium-img">🏟️</div>
+        <div class="stadium-info">
+          <div class="stadium-name">SoFi Stadium</div>
+          <div class="stadium-city">📍 美国 · 洛杉矶</div>
+          <div class="stadium-cap">👥 70,000人</div>
+        </div>
+      </div>
+      <div class="stadium-card">
+        <div class="stadium-img">🏟️</div>
+        <div class="stadium-info">
+          <div class="stadium-name">Estadio Azteca</div>
+          <div class="stadium-city">📍 墨西哥 · 墨西哥城</div>
+          <div class="stadium-cap">👥 87,000人 · 开幕式场地</div>
+        </div>
+      </div>
+      <div class="stadium-card">
+        <div class="stadium-img">🏟️</div>
+        <div class="stadium-info">
+          <div class="stadium-name">BC Place</div>
+          <div class="stadium-city">📍 加拿大 · 温哥华</div>
+          <div class="stadium-cap">👥 54,000人</div>
+        </div>
+      </div>
+      <div class="stadium-card">
+        <div class="stadium-img">🏟️</div>
+        <div class="stadium-info">
+          <div class="stadium-name">BMO Field</div>
+          <div class="stadium-city">📍 加拿大 · 多伦多</div>
+          <div class="stadium-cap">👥 45,000人</div>
+        </div>
+      </div>
+      <div class="stadium-card">
+        <div class="stadium-img">🏟️</div>
+        <div class="stadium-info">
+          <div class="stadium-name">Hard Rock Stadium</div>
+          <div class="stadium-city">📍 美国 · 迈阿密</div>
+          <div class="stadium-cap">👥 65,000人</div>
+        </div>
+      </div>
+      <div class="stadium-card">
+        <div class="stadium-img">🏟️</div>
+        <div class="stadium-info">
+          <div class="stadium-name">Gillette Stadium</div>
+          <div class="stadium-city">📍 美国 · 波士顿</div>
+          <div class="stadium-cap">👥 65,000人</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-logo">⚽ FIFA World Cup 2026</div>
+    <p>赛程数据将在抽签仪式后更新 · 页面仅供展示 · 非官方赛程</p>
+    <p style="margin-top:0.5rem;">🇺🇸 🇨🇦 🇲🇽 三国联合举办 · 首次48队参赛</p>
+  </footer>
+
+</div>
+
+
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+  // ---- Floating footballs ----
+  (function initBalls() {
+    const container = document.getElementById('floatingBalls');
+    for (let i = 0; i < 15; i++) {
+      const ball = document.createElement('div');
+      ball.className = 'ball';
+      ball.style.left = Math.random() * 100 + '%';
+      ball.style.animationDuration = (15 + Math.random() * 25) + 's';
+      ball.style.animationDelay = (Math.random() * 20) + 's';
+      ball.style.width = ball.style.height = (20 + Math.random() * 30) + 'px';
+      container.appendChild(ball);
+    }
+  })();
+
+  // ---- Group tabs ----
+  document.querySelectorAll('.group-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.group-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.group-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-' + tab.dataset.group).classList.add('active');
+    });
+  });
+
+  // ---- Nav active state on scroll ----
+  const sections = document.querySelectorAll('.section, .hero');
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 100;
+      if (scrollY >= top) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  });
+
+  // ---- Scroll reveal ----
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ---- Nav background on scroll ----
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = scrollY > 80
+      ? 'rgba(10,22,40,0.95)'
+      : 'rgba(10,22,40,0.85)';
+  });
+</script>
+
+</body>
+</html>
